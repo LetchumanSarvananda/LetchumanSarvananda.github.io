@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /#/admin
+Sitemap: https://letchumansarvananda.github.io/sitemap.xml
 
 # Replace with your live GitHub Pages or custom domain URL after deploying:
-# Sitemap: https://YOUR-USERNAME.github.io/sarvananda-portfolio/sitemap.xml
+
