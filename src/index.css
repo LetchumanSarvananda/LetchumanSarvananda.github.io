@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+
+  body {
+    background-color: #f8fafc;
+    color: #0f172a;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    letter-spacing: -0.025em;
+  }
+}
+
+/* Subtle scientific grids */
+.bg-navy-grid {
+  background-image:
+    linear-gradient(to right, rgba(45, 212, 191, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(45, 212, 191, 0.07) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+
+.bg-ice-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Infinite marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@layer components {
+  /* Warm Amber — sparingly used primary high-importance CTAs */
+  .btn-amber {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ambercta-600 px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-ambercta-700 hover:shadow-amberGlow active:scale-[0.97];
+  }
+
+  /* Biotech Teal — secondary brand buttons */
+  .btn-teal {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-tealbio-600 px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-tealbio-700 active:scale-[0.97];
+  }
+
+  /* Deep Navy — solid authoritative button */
+  .btn-navy {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-indigoacc-600 active:scale-[0.97];
+  }
+
+  /* Clean outline button on Soft Ice White */
+  .btn-outline-ice {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ice-300 bg-white px-4 py-2 text-sm font-medium text-navy-900 transition-all duration-200 hover:border-indigoacc-600/50 hover:text-indigoacc-600;
+  }
+
+  /* Glass button on Deep Navy dark hero */
+  .btn-outline-navy {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2.5 text-sm font-medium text-white backdrop-blur-md transition-all duration-200 hover:border-tealbio-400/60 hover:bg-white/10;
+  }
+
+  /* Inputs */
+  .input-ice {
+    @apply w-full rounded-xl border border-ice-300 bg-white px-3.5 py-2.5 text-sm text-navy-900 placeholder:text-navy-400 transition focus:border-indigoacc-600 focus:outline-none focus:ring-2 focus:ring-indigoacc-600/15;
+  }
+
+  .input-navy {
+    @apply w-full rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 transition focus:border-tealbio-400 focus:outline-none focus:ring-2 focus:ring-tealbio-400/20;
+  }
+
+  /* Cards */
+  .ice-card {
+    @apply rounded-2xl border border-ice-200 bg-white shadow-card transition-all duration-300 hover:border-indigoacc-600/35 hover:shadow-cardHover;
+  }
+
+  /* Kickers */
+  .kicker-teal {
+    @apply inline-flex items-center gap-2 rounded-full border border-tealbio-600/25 bg-tealbio-50 px-3.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-tealbio-700;
+  }
+
+  .kicker-dark {
+    @apply inline-flex items-center gap-2 rounded-full border border-tealbio-400/35 bg-tealbio-600/15 px-3.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-tealbio-400;
+  }
+}
+
+/* Crisp print layout for Download / Print CV */
+@media print {
+  header, footer, nav, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.25);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+/* Subtle dark scrollbar for the Deep Navy admin sidebar */
+.sidebar-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(45, 212, 191, 0.45);
+}
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
